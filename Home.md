@@ -10,7 +10,7 @@ This is a step by step guide on using the Options Manager, refer to it in case s
 
 
 
-## Start scene:
+## START SCENE
 
 Open Scene "Character builder" to start character randomization for boombox.
 
@@ -35,7 +35,7 @@ Notice most of the options are grayed out, this is simply to prevent on getting 
 
 
 
-## Main Models
+## MAIN MODELS
 
 _Main Models are defined as your main skinned mesh humanoid characters in the scene, they will be treated as the base of your export._
 
@@ -93,7 +93,7 @@ Going back to manager will now have the options button enabled, you can start ed
 
 
 
-## Options
+## OPTIONS
 
 _Options are just lists of all the options that the program can choose from, but no action happens here._
 
