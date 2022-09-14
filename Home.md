@@ -346,12 +346,50 @@ We’re ready for the last set of options, super rules, Everything should be loo
 ![image](https://user-images.githubusercontent.com/1117257/190056450-ca6fb5bd-4546-4008-a747-02e47e6d3e37.png)
 
 
+
+
 ***
+
+
 
 
 ### RULES
 
 _Rules can be defined as “modify certain action in case options are selected”_
+
+![image](https://user-images.githubusercontent.com/1117257/190057106-ee098cce-7b74-4bda-b3f7-9fef38d0c20d.png)
+
+To setup a new rule simply add the name and click add new rule.
+
+![image](https://user-images.githubusercontent.com/1117257/190057139-4aa12038-c82e-4d2a-aa6c-bd703f6cb165.png)
+
+![image](https://user-images.githubusercontent.com/1117257/190057146-e9531c3b-b3a2-42b3-bf31-7cbf0b5ad6a7.png)
+
+Clicking choose main character, the rule will be watching for the main character options, if there is another option to be required to be watched, use target Action instead.
+
+![image](https://user-images.githubusercontent.com/1117257/190057260-94c53dc9-63f1-4e25-8c86-5523751d7a80.png)
+
+Once an action is selected, the options will grow to fine tune, First of all Select an Object (or more than one) from the options of this action.
+
+![image](https://user-images.githubusercontent.com/1117257/190057276-f70cbe3e-93c0-4bd1-b976-fd037096245d.png)
+
+![image](https://user-images.githubusercontent.com/1117257/190057282-b1dd108e-dfd8-4714-90cb-d0aad12c367c.png)
+
+Once an object option is added, you can no longer change the target action (unless you delete all added objects) 
+
+![image](https://user-images.githubusercontent.com/1117257/190057289-8f3dd3e9-b2d4-468b-a34a-f835a9175021.png)
+
+If any of the options you selected is chosen (or not chosen), you can a target action or multiple target actions will be disabled.
+
+![image](https://user-images.githubusercontent.com/1117257/190057309-f9d938a3-72b7-41c5-b33d-5445d972634e.png)
+
+Disabling an action it means its not going apply any option for that specific action.
+
+When all this setup is done, the rule should be working correctly now:
+
+![image](https://user-images.githubusercontent.com/1117257/190057359-840c216e-b1a1-4c17-b3d3-c82bab9e6bbd.png)
+
+Options Manager setup is completed!!
 
 
 
