@@ -353,7 +353,7 @@ We’re ready for the last set of options, super rules, Everything should be loo
 
 
 
-### RULES
+## RULES
 
 _Rules can be defined as “modify certain action in case options are selected”_
 
