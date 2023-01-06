@@ -227,7 +227,8 @@ public class GameModeController : MonoBehaviour
     
 <details>
 <summary>Click here to see the details and code</summary>
-It has a Start function that gets a reference to a Button object and adds a listener for clicks on the button. It also has an Update function that is called once per frame, but does not appear to do anything. When the button is clicked, the TaskOnClick function is called, which logs a message to the console and calls the GatherAllSceneData function. The GatherAllSceneData function finds all the active GameObjects in the scene, prints their names to the console, and returns them as an array.
+
+It has a `Start` function that gets a reference to a `Button` object and adds a listener for clicks on the button. When the button is clicked, the `TaskOnClick` function is called, which logs a message to the console and calls the `GatherAllSceneData` function. The `GatherAllSceneData` function finds all the active `GameObjects` in the scene, prints their `names` to the console, and returns them as an array.
   
 ```c#
 using System.Collections;
@@ -298,6 +299,7 @@ public class AllSceneData : MonoBehaviour
 <details>
 <summary>Click here to see the details and code</summary>
 
+This is a temp classs setup to swap out the animations during randomization, needs to be designed.
     
 ```c#
 using System.Collections;
@@ -335,7 +337,21 @@ public class AnimationSwapper : MonoBehaviour
 ##### Component name: ```AttributeClass```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This code defines two C# classes: `AttributeClass` and `TraitsToLoad`.
+
+The AttributeClass class has two fields:
+
+`trait_type`, which is a `string`
+`value`, which is a `string`
+The `TraitsToLoad` class has five fields:
+
+`description`, which is a `string`
+`external_url`, which is a `string`
+`image`, which is a `string`
+`name`, which is a `string`
+`attributes`, which is an array of `AttributeClass` objects
+Both classes are decorated with the `[System.Serializable]` attribute, which means that they can be serialized and deserialized by the Unity engine. This means that an instance of either class can be converted to a format that can be stored (for example, as a JSON file) and then restored back into a new instance of the class at a later time.
     
 ```c#
 using System.Collections;
@@ -367,7 +383,19 @@ public class TraitsToLoad
 ##### Component name: ```AutoRotate```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This code defines a class called `AutoRotate` that has the following characteristics:
+
+It is a `MonoBehaviour`, which means it is a component that can be attached to a GameObject in a Unity project.
+
+It has four public fields:
+* `ySpeed`, which is a float representing the speed of rotation around the y-axis
+* `xSpeed`, which is a float representing the speed of rotation around the x-axis
+* `zSpeed`, which is a float representing the speed of rotation around the z-axis
+* `thingToRotate`, which is a `GameObject`
+
+It has a single method called `Update`, which is called once per frame.
+The purpose of this code is to cause a GameObject to continuously rotate around a specified axis or axes. The `thingToRotate` field specifies which GameObject to rotate, and the `xSpeed`, `ySpeed`, and `zSpeed` fields specify the rotational speed around the respective axes. The `Update` method uses the `Rotate` method of the `Transform` component of the `thingToRotate` GameObject to apply the rotation. The rotation is applied using the delta time, which is the time in seconds that has passed since the last frame was rendered. This helps to ensure that the rotation is consistent regardless of the frame rate.
     
 ```c#
 using System.Collections;
@@ -400,7 +428,12 @@ public class AutoRotate : MonoBehaviour
 ##### Component name: ```BGColorRandomizer```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+`Start`: This method is called when the script is first enabled, before any update frame. It gets a reference to a `Button` component attached to a GameObject and adds a listener to it that calls the `TaskOnClick` method when the button is clicked. It also calls the `GetRandomValue` method and uses the return value to change the material of a different GameObject.
+`Update`: This method is called once per frame. It updates the text of a text field with the current value of a `currentEntryValue` field.
+`GetRandomValue`: This method takes a list of WeightedValue objects as input and returns a random value from the list. The returned value is chosen based on the weights of the WeightedValue objects, with higher weights being more likely to be chosen. The method also updates the `currentEntryValue` field with the chosen value.
+`TaskOnClick`: This method is called when the button added in the Start method is clicked. It calls the GetRandomValue method, changes the material of a GameObject based on the return value, and calls a method called ExportJsonToText.
+`RandomCheck`: uses GetRandomValue(weightedValues); and to change the material
     
 ```c#
 using System.Collections;
@@ -519,7 +552,12 @@ public class BGColorRandomizer : MonoBehaviour
 ##### Component name: ```BoomboxColorRandomizer```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+`Start`: This method is called when the script is first enabled, before any update frame. It gets a reference to a `Button` component attached to a GameObject and adds a listener to it that calls the `TaskOnClick` method when the button is clicked. It also calls the `GetRandomValue` method and uses the return value to change the material of a different GameObject.
+`Update`: This method is called once per frame. It updates the text of a text field with the current value of a `currentEntryValue` field.
+`GetRandomValue`: This method takes a list of WeightedValue objects as input and returns a random value from the list. The returned value is chosen based on the weights of the WeightedValue objects, with higher weights being more likely to be chosen. The method also updates the `currentEntryValue` field with the chosen value.
+`TaskOnClick`: This method is called when the button added in the Start method is clicked. It calls the GetRandomValue method, changes the material of a GameObject based on the return value, and calls a method called ExportJsonToText.
+`RandomCheck`: uses GetRandomValue(weightedValues); and to change the material
     
 ```c#
 using System.Collections;
@@ -638,7 +676,23 @@ public class BoomboxColorRandomizer : MonoBehaviour
 ##### Component name: ```CameraCapture```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This code defines a class called `CameraCapture` that has the following characteristics:
+
+It is a `MonoBehaviour`, which means it is a component that can be attached to a GameObject in a Unity project.
+
+It has three public fields:
+* `screenshotKey`, which is a `KeyCode` representing the key that will be used to take a screenshot
+* `Camera`, which is a `Camera`
+* `dnaManagerReference`, which is an object of a class called `DNAManager`
+
+The `CameraCapture` class has two methods:
+
+`LateUpdate`: This method is called after all Update methods have been called. It listens for the user to press the screenshotKey and calls the `Capture` method if the key is pressed.
+
+`Capture`: This method captures a screenshot from the Camera and saves it to a file in the `StreamingAssets/Images` directory with a filename based on the `genID` field of the `dnaManagerReference` object.
+
+In summary, this code is intended to allow the user to take a screenshot of the camera's view by pressing a specified key, and to save the screenshot to a file in the `StreamingAssets/Images` directory.
     
 ```c#
 using System.Collections;
@@ -690,7 +744,38 @@ public class CameraCapture : MonoBehaviour
 ##### Component name: ```ConfigureRandomizer```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This code defines a class called `ConfigureRandomizer` that has the following characteristics:
+
+It is a `MonoBehaviour`, which means it is a component that can be attached to a GameObject in a Unity project.
+
+It has several public fields:
+
+* `totalNFTs`, which is an integer representing the total number of NFTs (non-fungible tokens) to generate
+* `dnaManagerReference`, which is an object of a class called DNAManager
+* `randomizeAllScriptReference`, which is an object of a class called `RandomizeAll`
+* `buttonReference`, which is a `Button`
+* `cameraCaptureReference`, which is an object of the `CameraCapture` class defined in the previous code example
+* `toTxtFileRef`, which is an object of a class called `ToTextFile`
+* `delaySpeed`, which is a float representing the delay between generating each NFT
+* `vrmRuntimeExporterRef`, which is an object of a class called `VRMRuntimeExporter1` that was a copy of the vrm exporter class
+* `modelToExportToVRM`, which is a `GameObject`
+* `exportVRMFromRandomTrait`, which is an object of a class called `SetObjectsVisibility`
+* `vrmTitle`, `vrmAuthor`, `vrmContactInformation`, `vrmReference`, and `vrmVersion`, which are strings representing metadata for VRM (Virtual Reality Model) export
+
+It has three methods:
+
+`Start`: This method is called when the script is first enabled, before any update frame. It gets a reference to the `Button` component attached to a GameObject and adds a listener to it that calls the `TaskOnClick` method when the button is clicked.
+
+`Update`: This method is called once per frame. It does not appear to have any functionality in this code.
+
+`TaskOnClick`: This method is called when the button added in the `Start` method is clicked. It calls a method called `GenerateAllNFTsSlow` with the totalNFTs field as an argument.
+
+`GenerateAllNFTs`: This method takes an integer argument `totalNFTs` and generates that number of NFTs. It does this by calling the `RamdomizeAll` method of the `randomizeAllScriptReference` object, capturing a screenshot with the `Capture` method of the `cameraCaptureReference` object, creating a text file with the `CreateTextFile` method of the `toTxtFileRef` object, and exporting a VRM file with the `Export` method of the `vrmRuntimeExporterRef` object.
+
+`GenerateAllNFTsSlow`: This method is similar to `GenerateAllNFTs`, but it generates the NFTs one at a time with a delay in between each one. It does this by using a `Coroutine` and the `yield return` keyword to pause execution between each iteration of the loop. It also adds metadata to the `modelToExportToVRM` GameObject before exporting it as a VRM file.
+
+In summary, this code is intended to allow the user to generate a specified number of NFTs by clicking a button. Each NFT is generated by randomizing some values, capturing a screenshot, creating a text file, and exporting a VRM file. The `GenerateAllNFTs` method generates all the NFTs at once, while the `GenerateAllNFTsSlow` method generates them one at a time with a delay in between.
     
 ```c#
 using System.Collections;
