@@ -904,7 +904,16 @@ public class ConfigureRandomizer : MonoBehaviour
 ##### Component name: ```DNA```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This code defines a class called `DNA` that has the following characteristics:
+
+It is a `MonoBehaviour`, which means it is a component that can be attached to a `GameObject` in a Unity project.
+
+It has one public field: `dna`, which is a string representing a DNA code.
+
+It has one constructor: `DNA`, which takes a string argument `CurrentDNA` and assigns it to the `dna` field.
+
+In summary, this code is intended to allow the user to create an object of the `DNA` class, which stores a `DNA` code as a string.
     
 ```c#
 using System.Collections;
@@ -930,7 +939,28 @@ public class DNA : MonoBehaviour
 ##### Component name: ```DropdownHandler```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This code defines a class called `DropdownHandler` that has the following characteristics:
+
+It is a `MonoBehaviour`, which means it is a component that can be attached to a GameObject in a Unity project.
+
+It has several public fields:
+
+* `debugPanel`, which is an array of `GameObjects`
+* `exportButton`, which is an array of `GameObjects`
+* `exportDropDownReference`, which is a `GameObject` representing a dropdown menu
+* `TextBox`, which is a `TMP_Text` component
+
+It has two methods:
+
+`Start`: This method is called when the script is first enabled, before any update frame. It gets a reference to the `TMP_Dropdown` component attached to the `exportDropDownReference` GameObject, adds items to the dropdown menu, and adds a listener to the dropdown menu that calls the `DropdownItemSelected` method when the selected value changes.
+
+`DropdownItemSelected`: This method takes a `TMP_Dropdown` object as an argument and does the following:
+Gets the index of the selected item in the dropdown menu
+Sets the text of the `TextBox` to the text of the selected item
+Enables or disables the `debugPanel` and `exportButton` GameObjects based on the selected index of the dropdown menu
+
+ In summary, this code is intended to allow the user to select an item from a dropdown menu, and then show or hide certain GameObjects based on the selected item. It does this by adding items to the dropdown menu, and then using a listener to trigger changes to the GameObjects when the selected value of the dropdown menu changes.
     
 ```c#
 using System.Collections;
@@ -1005,7 +1035,8 @@ public class DropdownHandler : MonoBehaviour
 ##### Component name: ```ExportToWebaverse```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This is test code to parse output json to Webaverse, not working quite right just yet
     
 ```c#
 using System.Collections;
@@ -1206,7 +1237,18 @@ public void ExportWebaverseJsonToText()
 ##### Component name: ```ImportJSON```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script contains a number of methods that perform various tasks related to importing JSON data and using it to modify objects in a scene.
+
+The `LoadJSON` method is responsible for loading a JSON file with a specific name, specified in the `filename` field, from the Resources folder. It then parses the JSON data and stores it in a `TraitsToLoad` object. It also searches for game objects in the scene with names that match values specified in the JSON data and sets them to active.
+
+The `TaskOnImportClick` method is called when a button is clicked, and it calls the `LoadJSON` method.
+
+The `TaskOnBrowseButtonClick` method is called when a button is clicked, and it opens a file explorer window for the user to browse for and select a JSON file. It then calls the GetJSONFile method, which downloads the selected file and loads it into the jsonFile field.
+
+The `OnPathValueChanged` method is called whenever the value in an input field is changed, and it updates the filename field with the new value.
+
+The `OpenFileExplorer` method opens a file explorer window for the user to browse for and select a file. It then stores the selected file's path in the `path` field and updates the input field with the file's name.
     
 ```c#
 using System.Collections;
@@ -1359,7 +1401,8 @@ public class ImportJSON : MonoBehaviour
 ##### Component name: ```Instructions```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+Temp class made to deal with help / instructions, needs to be completed
     
 ```c#
 using System.Collections;
@@ -1390,7 +1433,8 @@ public class Instructions : MonoBehaviour
 ##### Component name: ```ItemManager```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This `ItemManager` script is used to cycle through a list of `GameObject`s using the Page Up and Page Down keys. The script starts by storing the total number of items in the `itemsOnDisplay` array and setting the `currentItemIndex` to 0. In the `Update` function, the script checks if either the Page Up or Page Down keys have been pressed. If the Page Up key is pressed, the script increases the `currentItemIndex` by 1 and then sets all of the items in the `itemsOnDisplay` array to `inactive`. It then sets the item at the `currentItemIndex` in the array to `active`. If the `currentItemIndex` is greater than the total number of items, it is reset to the total number of items. If the Page Down key is pressed, the script decreases the `currentItemIndex` by 1 and then follows the same process as when the Page Up key is pressed. If the `currentItemIndex` is less than 0, it is reset to 0.
     
 ```c#
 using System.Collections;
@@ -1474,7 +1518,8 @@ public class ItemManager : MonoBehaviour
 ##### Component name: ```JSONPreview```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+Class to store references  to the JSON Preview Object GUI for debugging in the editor
     
 ```c#
 using System.Collections;
@@ -1519,7 +1564,8 @@ public class JSONPreview : MonoBehaviour
 ##### Component name: ```PrintRandomValue```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+The `PrintRandomValue` class is responsible for randomly selecting a value from a list of `WeightedValue` objects and displaying it. It has a `Button` component attached to it, which when clicked, will call the `TaskOnClick()` method. The `TaskOnClick()` method calls the `GetRandomValue()` method, which returns a random value from the `weightedValues` list. The returned value is then used to activate or deactivate elements in the `totalObjectsInLayer` array, depending on whether the value matches the corresponding element in the `layerStringData` array. The `PrintDNA()` method simply returns the current value of `currentEntryValue`.
     
 ```c#
 using System.Collections;
@@ -1636,7 +1682,8 @@ public class PrintRandomValue : MonoBehaviour
 ##### Component name: ```ProgressBar```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a simple progress bar that displays the current value of `dnaManagerReference.genID` on a slider, and it has a maximum value of `randomRollRef.totalSpins`. It also has a TextMeshProUGUI object, mText, and a GameObject, `mTextGameObjectRef`, that is associated with it. The `mTextGameObjectRef` object is set to inactive at the start of the script, and when the value of the progress slider reaches the maximum value, `mTextGameObjectRef` is set to active. 
     
 ```c#
 using System.Collections;
@@ -1681,7 +1728,8 @@ public class ProgressBar : MonoBehaviour
 ##### Component name: ```RandomAudioClipPlayer```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+Plays random audio clips
     
 ```c#
 using UnityEngine;
@@ -1699,14 +1747,7 @@ public class RandomAudioClipPlayer : MonoBehaviour {
 
 	void Update () {
 
-
-
-
-
 	}
-
-
-
 }
 ```
 </details>     
@@ -1717,7 +1758,8 @@ public class RandomAudioClipPlayer : MonoBehaviour {
 ##### Component name: ```RandomizeAll```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is used to randomize the traits of an avatar in a game or application. It has a list of "weighted values" which are used to determine the random values that will be assigned to various traits of the avatar. When the script is started, it listens for a button press, and when the button is pressed, it calls the `RamdomizeAll` function. This function randomly assigns values to the avatar's traits using the `RandomCheck` function of various other script components that are attached to the avatar. It also exports the avatar's traits to a JSON file using the `ExportJsonToText` function of the `DNAManager` component. Finally, it sets the randomly generated traits of the avatar using the `AttachBlendshapesToAvatar` function.
     
 ```c#
 using System.Collections;
