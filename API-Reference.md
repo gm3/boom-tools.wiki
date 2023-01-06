@@ -1918,7 +1918,30 @@ public class RandomizeAll : MonoBehaviour
 ##### Component name: ```RandomRoll```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a script for the Unity game engine that is attached to a game object called `RandomRoll`. It defines a class called `RandomRoll` that is derived from the `MonoBehaviour` class, which is a base class for components that can be attached to game objects in Unity.
+
+The script has several public variables:
+
+`ramdomizeAllRef` is a reference to a script called `RandomizeAll` that is attached to a different game object.
+`totalSpins` is an integer that specifies how many times the object should `spin` (the specific meaning of this is not clear from the script).
+`delaySpeed` is a float that specifies how long the object should wait between each spin.
+`buttonReference` is a reference to a UI button object in the game.
+`dnaManagerReference` is a reference to a script called `DNAManager` that is attached to a different game object.
+`audioSource` is a reference to an audio source component that is attached to the same game object as this script.
+`startingPitch` is an integer that specifies the starting pitch of the audio source.
+`timeToDecrease` is an integer that specifies how long it takes for the pitch of the audio source to decrease.
+`progressSound` is an audio clip that is played when the object is spinning.
+The script also has several private variables:
+
+`rollCoroutine` is a reference to a coroutine (a type of function that can be paused and resumed).
+`isRolling` is a boolean that specifies whether the object is currently spinning.
+The script has several functions:
+
+`Start()` is a function that is called when the object is first created. It gets a reference to the button component and adds a listener for the `onClick` event, which will call the `TaskOnClick()` function when the button is clicked. It also sets the pitch of the audio source to the `startingPitch` value.
+`Update()` is a function that is called once per frame and can be used to update the objects state. This function is currently empty.
+`TaskOnClick()` is a function that is called when the button is clicked. It starts a coroutine called `Roll()` with the total number of spins specified by the `totalSpins` variable.
+`Roll()` is a coroutine function that performs the spinning of the object. It first sets the `genID` variable in the `DNAManager` script to 0 and the `delaySpeed` variable to 0.01. It then enters a loop that runs for the number of spins specified by the `totalSpins` variable. In each iteration of the loop, the function increments the `delaySpeed` variable, plays a sound, and then waits for the amount of time specified by the `delaySpeed` variable before continuing to the next iteration. When the loop finishes, the function sets the `isRolling` variable to false.
     
 ```c#
 using System.Collections;
@@ -2018,7 +2041,9 @@ public class RandomRoll : MonoBehaviour
 ##### Component name: ```RandomTests```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+
+Test script
     
 ```c#
 using System.Collections;
@@ -2051,7 +2076,16 @@ public class RandomTests : MonoBehaviour
 ##### Component name: ```SelectionDropDownHandler```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a script for the Unity game engine that is attached to a game object called `SelectionDropDownHandler`. It defines a class called `SelectionDropDownHandler` that is derived from the `MonoBehaviour` class, which is a base class for components that can be attached to game objects in Unity.
+
+The script has several public variables:
+
+`DropDownReference` is a reference to a game object with a `TMP_Dropdown` component attached to it, which is a dropdown UI element in the Unity engine.
+`UiSelectionManagerRef` is a reference to a script called `UiSelectionManager` that is attached to a different game object.
+The script has a `Start()` function that is called when the object is first created. It gets a reference to the `TMP_Dropdown` component on the `DropDownReference` game object and adds a list of strings as options to the dropdown. It then adds a listener for the `onValueChanged` event on the dropdown, which will call the `DropdownItemSelected()` function when the selected option in the dropdown is changed.
+
+The `DropdownItemSelected()` function is called when the selected option in the dropdown is changed. It gets the index of the selected option and passes it to the `SelectSlot()` function of the `UiSelectionManager` script.
     
 ```c#
 using System.Collections;
@@ -2115,7 +2149,16 @@ public class SelectionDropDownHandler : MonoBehaviour
 ##### Component name: ```ShowHideUI```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a script for the Unity game engine that is attached to a game object called `ShowHideUI`. It defines a class called `ShowHideUI` that is derived from the `MonoBehaviour` class, which is a base class for components that can be attached to game objects in Unity.
+
+The script has a public variable called `UIReference` which is a reference to a game object that represents some part of the user interface (UI) in the game.
+
+The script also has a private variable called `isUIOn` which is a boolean that specifies whether the UI is currently being displayed or not.
+
+The script has a `Start()` function that is called when the object is first created, but this function is currently empty.
+
+The `Update()` function is called once per frame and checks if the `Tilde` key has been pressed. If it has, the function toggles the value of the `isUIOn` variable and sets the active state of the `UIReference` game object accordingly. If `isUIOn` is true, the UI is made active (displayed); if it is false, the UI is made inactive (hidden).
     
 ```c#
 using System.Collections;
