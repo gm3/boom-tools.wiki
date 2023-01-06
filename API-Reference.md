@@ -1,4 +1,4 @@
-# Boom-Tools Documentation
+# Boom-Tools API Reference
 ## All Classes / Scripts
 
 ### Class-level attributes 
