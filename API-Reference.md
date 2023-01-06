@@ -2485,10 +2485,74 @@ public class ToTextFile : MonoBehaviour
 ##### Component name: ```UILayerDropdownHandler```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
-    
-```
 
+This script is a script for the Unity game engine that is attached to a game object called `UILayerDropdownHandler`. It defines a class called `UILayerDropdownHandler` that is derived from the `MonoBehaviour` class, which is a base class for components that can be attached to game objects in Unity.
+
+The script has several public variables:
+
+`layerButton` is an array of game objects that represent UI buttons.
+`exportDropDownReference` is a reference to a game object with a `TMP_Dropdown` component attached to it, which is a dropdown UI element in the Unity engine.
+`TextBox` is a reference to a `TMP_Text` component, which is a text UI element in the Unity engine.
+The script has a `Start()` function that is called when the object is first created. It gets a reference to the `TMP_Dropdown` component on the `exportDropDownReference` game object and adds a list of strings as options to the dropdown. It then calls the `DropdownItemSelected()` function with the dropdown as an argument. Finally, it adds a listener for the `onValueChanged` event on the dropdown, which will call the `DropdownItemSelected()` function when the selected option in the dropdown is changed.
+
+The `DropdownItemSelected()` function is called when the selected option in the dropdown is changed. It gets the index of the selected option, sets the text of the `TextBox` to the selected option, and activates the corresponding UI button in the `layerButton` array while deactivating all other buttons.
+    
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
+
+public class UILayerDropdownHandler : MonoBehaviour
+{
+
+    public GameObject[] layerButton;
+    public GameObject exportDropDownReference;
+   
+
+    public TMP_Text TextBox;
+    // Start is called before the first frame update
+    void Start()
+    {
+        var dropdown = exportDropDownReference.transform.GetComponent<TMP_Dropdown>();
+
+        List<string> items = new List<string>();
+
+        /* items.Add("Item 1");
+        items.Add("Item 1"); */
+
+        // fill dropdown with items
+        foreach(var item in items){
+            dropdown.options.Add(new TMP_Dropdown.OptionData() { text = item});
+        }
+
+        DropdownItemSelected(dropdown);
+
+        dropdown.onValueChanged.AddListener(delegate {DropdownItemSelected(dropdown); } );
+    }
+
+    void DropdownItemSelected(TMP_Dropdown dropdown){
+       int index = dropdown.value;
+        TextBox.text = dropdown.options[index].text;
+        
+
+        for (int i = 0; i < layerButton.Length; i++)
+		{
+			layerButton[i].SetActive(false);
+		}
+
+        layerButton[dropdown.value].SetActive(true);
+        
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+       
+    }
+}
 ```
 </details>     
         
@@ -2498,7 +2562,8 @@ Summary
 ##### Component name: ```UIRandomDropdownHandler```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+A simple dropdown menu that displays a different element of an array based on the dropdown value selected. The dropdown is populated with a list of `strings`. When an item is selected from the dropdown, the element of the `layerButton` array corresponding to the index of the selected item is displayed, and all other elements of the array are hidden. The `TextBox` object's `text` property is also set to the text of the selected dropdown item. 
     
 ```c#
 using System.Collections;
@@ -2566,7 +2631,10 @@ public class UILayerDropdownHandler : MonoBehaviour
 ##### Component name: ```UiSelectionManager```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script appears to be a script for managing the selection of slots in a UI. When an element in the `clickableSlots` array is clicked, the corresponding element in the `thisImg` array will change color and the `slotPreviewImg` will change its sprite to the corresponding element of the `thisImgThumbnail` array. The `SelectSlot()` method is called when a slot is clicked, and it takes an integer `slotNumber` as an argument. It sets the color of all elements of `thisImg` to the default color `m_MyColor`, and sets the color of the element of `thisImg` corresponding to `slotNumber` to the alternate color `m_MyColor_whenClicked`. It also sets the sprite of `slotPreviewImg` to the corresponding element of `thisImgThumbnail`.
+
+The `PrevSlot()` and `NextSlot()` methods are called when the `prevButtonReference` and `nextButtonReference` buttons are clicked, respectively. They take an integer n as an argument, which is always 0 in the current implementation of these methods. The `PrevSlot()` method decreases the value of `currentSlotNumber` by `n` if `currentSlotNumber` is greater than 0, and the `NextSlot()` method increases the value of `currentSlotNumber` by `n` if `currentSlotNumber` is less than the length of `isSelected` minus 1. In both cases, the `SelectSlot()` method is then called with the updated value of `currentSlotNumber` as the argument.
     
 ```c#
 using System.Collections;
@@ -2666,7 +2734,14 @@ public class UiSelectionManager : MonoBehaviour
 ##### Component name: ```WearableOffsetManager```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+A script for managing the offsets of a `GameObject` in a Unity project. The script has several public variables that are references to UI elements in the Unity project, including three sliders (`PSR`), three dropdown menus (`PSRMode`), and several buttons and game objects.
+
+The script has several functions, including the `Start()` function, which is called when the script is first run. In the `Start()` function, an event listener is added to the `buttonReference` button, which calls the `TaskOnClick()` function when clicked. This function calls the `ResetPSR()` function, which resets the position of the `objectToOffset` GameObject to the default values in the `PSRDefaults` array.
+
+The `Update()` function is called every frame, and it sets the positions, scales, and rotations of the `allGameObjectsToControl` array to the corresponding elements of the `allPositionContainerReferences` array. This updates the positions of the `allGameObjectsToControl` objects based on the positions of the allPositionContainerReferences objects.
+
+The `ValueChangeCheck()` function is called when the value of any of the `PSR` sliders is changed. It sets the local position of the `objectToOffset` object to the values of the `PSR` sliders, which allows the user to adjust the position of the `objectToOffset` object by manipulating the `PSR` sliders.
     
 ```c#
 using System.Collections;
@@ -2782,7 +2857,8 @@ public class WearableOffsetManager : MonoBehaviour
 ##### Component name: ```WeightedValue```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+Defines a `WeightedValue` class that has two fields: `value` and `weight`. The `value` field is a `string`, and the `weight` field is an `integer`. The `WeightedValue` class has the `[Serializable]` attribute applied to it, which means that it can be serialized into a format such as JSON, and can be restored from that format at a later time. We use this script to store all of the traits and their weights.
     
 ```c#
 using System;
@@ -2803,7 +2879,8 @@ public class WeightedValue
 ##### Component name: ```Wiggle```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+Wiggles an object around randomly
     
 ```c#
 using System.Collections;
@@ -2855,7 +2932,10 @@ public class Wiggle : MonoBehaviour
 ##### Component name: ```ExportToGLTF```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+Exports a `GameObject` to the `GLTF` file format in a Unity project. The script has several public variables, including a reference to a button (`buttonReference`), a reference to a GameObject (`gameObjectToExport`), and a reference to a `gltfExporter` object (`gltfExporterReference`). The script also has a `path` string field that is serialized, used to store the path to a file amd directory it will export to.
+
+In the `Start()` function, the script creates a directory at the specified path if it does not already exist, and adds an event listener to the `buttonReference` button that calls the `TaskOnClick()` function when the button is clicked. The `TaskOnClick()` function does not currently have any functionality, but it could be used to perform some action when the button is clicked.
     
 ```c#
 using System.Collections;
@@ -2922,7 +3002,14 @@ public class ExportToGLTF : MonoBehaviour
 ##### Component name: ```RenameChilds```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script appears to be a script for renaming the child GameObjects of a parent GameObject in a Unity project. The script has a single public boolean field `removeLastChars` and a single public integer field `quantity`. The script also has the `[ExecuteAlways]` attribute applied to it, which means that it will be executed even in Edit mode.
+
+When the script is enabled, it gets an array of all the child `Transform` components of the parent `GameObject`, and iterates through each `Transform` in the array. If the `removeLastChars` field is `true`, and the name of the GameObject associated with the `Transform` contains a period, the script will remove the specified number of characters from the end of the name using the `Substring()` method.
+
+For example, if the `quantity` field is set to 3, and the script is applied to a parent GameObject with child GameObjects named "Child 1", "Child 2", and "Child 3", the names of the child GameObjects would be changed to "Chi", "Chi", and "Chi", respectively. If the `removeLastChars` field is false, the names of the child GameObjects would not be changed. 
+
+This is used to modify the names of child `GameObjects` based on the values of the `removeLastChars` and `quantity` fields.
     
 ```c#
 using System.Collections;
@@ -2956,7 +3043,28 @@ public class RenameChilds : MonoBehaviour
 ##### Component name: ```DNAManager```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+A script for managing and generating DNA data in a Unity project. The script has several public fields, including references to other scripts, arrays of strings and GameObjects, and TextMeshPro GUI elements. The script also has several methods, including `Start()`, `Update()`, `ExportJsonToText()`, `GetTrait()`, `GetAllTraits()`, `OnCopyToClipboard()`, and `OnCopyToClipboard()`.
+
+The `Start()` method appears to initialize and set the values of some of the script's public fields. The `Update()` method appears to update the values of some of the script's public fields and GUI elements based on the values of other fields. The `ExportJsonToText()` method appears to generate and output a JSON string based on the values of the script's public fields, and the `GetTrait()` method appears to generate and return a string representation of a single DNA trait. The `GetAllTraits()` method appears to call the `GetTrait()` method for each trait and return a concatenated string of all the traits. The `OnCopyToClipboard()` and `OnPasteFromClipboard()` methods handle copying and pasting data to and from the clipboard.
+
+The `OnCopyToClipboard()` and `OnPasteFromClipboard()` methods in the DNAManager script are used to handle copying and pasting data to and from the clipboard.
+
+The `OnCopyToClipboard()` method is called when the user clicks the "Copy to Clipboard" button in the Unity user interface. When this method is called, it copies the value of the `jsonOutputPreview` field to the clipboard. This allows the user to paste the JSON string generated by the script into another application.
+
+The `OnPasteFromClipboard()` method is called when the user clicks the "Paste from Clipboard" button in the Unity user interface. When this method is called, it retrieves the value currently stored in the clipboard and sets the value of the `jsonOutputPreview` field to the clipboard value. This allows the user to paste JSON data from another application into the `DNAManager` script.
+
+Here is an example of how these methods might be used:
+
+* The user clicks the "Copy to Clipboard" button in the Unity user interface.
+* The `OnCopyToClipboard()` method is called, which copies the value of the `jsonOutputPreview` field to the clipboard.
+* The user switches to a text editor or another application that accepts text input.
+* The user pastes the clipboard contents into the application by pressing "Ctrl+V" or using the paste command in the application.
+* The user can now edit or use the JSON data as needed in the other application.
+* The user makes changes to the JSON data in the other application.
+* The user copies the modified JSON data back to the clipboard by highlighting the data and pressing "Ctrl+C" or using the copy command in the application.
+* The user switches back to the Unity editor and clicks the "Paste from Clipboard" button.
+* The `OnPasteFromClipboard()` method is called, which retrieves the value currently stored
     
 ```c#
 using System.Collections;
@@ -3282,7 +3390,8 @@ public class DNAManager : MonoBehaviour
 ##### Component name: ```BoomToolsGUIStyles```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script defines a utility class called `BoomToolsGUIStyles` that provides two methods for creating custom `GUIStyle`s for use in Unity's GUI system. The first method, `CustomLabel()`, takes three boolean parameters: `center`, `bold`, and `wordWrap`. It creates a new `GUIStyle` based on the default label style and sets its alignment, font style, and word wrap properties based on the values of the parameters. The second method, `CustomColorLabel()`, is similar to the first method but also takes a `color` parameter that is used to set the text color of the new `GUIStyle`. These methods can be used to easily create custom labels with various styles and colors in Unity's GUI system.
     
 ```c#
 using System.Collections;
@@ -3313,7 +3422,18 @@ public class BoomToolsGUIStyles
 ##### Component name: ```DNAManager_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is an editor script for the `DNAManager` class.
+
+Editor scripts allow you to customize the Unity editor interface. This script is specifically creating a custom inspector for the `DNAManager` component, which allows you to view and edit the properties of the component in the Unity editor.
+
+The script is decorated with the `CustomEditor` attribute, which tells Unity to use this script as the custom inspector for the `DNAManager` component.
+
+The script extends the `Editor` class and overrides the OnInspectorGUI method. The `OnInspectorGUI` method is called by the Unity editor when it needs to draw the inspector for the component.
+
+The script defines two buttons: one for the `optionsManager` and another for the `vrmAuthoringManager`. If either of these fields is `null`, the script will display a button that allows you to add a new component of the appropriate type to the component's game object. If either of these fields is not null, the script will display a button that allows you to select the component's game object in the editor.
+
+Finally, the script calls the base `OnInspectorGUI` method, which will draw the default inspector for the component.
     
 ```c#
 using System.Collections;
@@ -3382,7 +3502,8 @@ public class DNAManager_Editor : Editor
 ##### Component name: ```OptionsManager_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+Needs Documentation
     
 ```c#
 using System.Collections;
@@ -4110,7 +4231,8 @@ public class OptionsManager_Editor : Editor
 ##### Component name: ```VRMAuthoringManager_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a custom editor for the `VRMAuthoringManager` script. A custom editor allows you to customize the Inspector GUI for a script. In this case, the Inspector GUI will display a "Back To DNA Manager" button if the `dnaManager` field is not null. Otherwise, it will display an object field where you can assign a `DNAManager` object to the `dnaManager` field. When the "Back To DNA Manager" button is clicked, the selected GameObject in the editor will be set to the GameObject that the `dnaManager` is attached to. The base implementation of `OnInspectorGUI` is also called, which will draw the default Inspector GUI for the script.
     
 ```c#
 using System.Collections;
@@ -4150,7 +4272,12 @@ public class VRMAuthoringManager_Editor : Editor
 ##### Component name: ```OptionsManager```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a manager for options, actions, and rules in a game or application. It has several methods that allow you to add different types of options, actions, and rules to the scene, as well as methods for removing elements and retrieving lists of elements of specific types.
+
+The `OptionsManager` has several fields for storing lists of options, actions, and rules. It also has several fields for storing reference to objects that act as holders for these elements.
+
+The `AddRandomObjectOption`, `AddActionCaller`, and `AddRule` methods allow you to add new options, actions, and rules to the scene, respectively. These methods create new GameObjects, add the appropriate component to them based on the specified type, set the parent of the GameObject to the appropriate holder, and add the GameObject to the appropriate list. The `RemoveElement` and `RemoveActionCaller` methods allow you to remove elements from their respective lists and destroy the GameObjects. The `GetActionCallersOfType` method allows you to retrieve a list of action callers of a specific type. The `GetRandomObjectsOfType` method allows you to retrieve a list of random objects of a specific type.
     
 ```c#
 using System.Collections;
@@ -4353,7 +4480,8 @@ public class OptionsManager : MonoBehaviour
 ##### Component name: ```VRMAuthoringManager```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a manager for VRM (Virtual Reality Model) authoring. It has several fields that store information about the VRM, such as the title, creator, and contact information. The `allowedUser` field is an enumeration that specifies who is allowed to use the VRM, and the `license` field specifies the license type for the VRM. The `storeScreenshotsInVRM` field specifies whether screenshots of the VRM should be stored in the VRM file. The dnaManager field is a reference to a `DNAManager` object, but it is marked as `[HideInInspector]`, which means that it will not be displayed in the Inspector GUI.
     
 ```c#
 using System.Collections;
@@ -4385,7 +4513,14 @@ public class VRMAuthoringManager : MonoBehaviour
 ##### Component name: ```ChatController```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a chat controller for a chat application. It has several public fields:
+
+* `ChatInputField`: a reference to a TMP (Text Mesh Pro) Input Field object that allows the user to input text
+* `ChatDisplayOutput`: a reference to a TMP Text object that displays the chat output
+* `ChatScrollbar`: a reference to a Scrollbar object that is used to scroll through the chat output
+
+When the script is enabled, it adds a listener to the `onSubmit` event of the `ChatInputField`. This event is triggered when the user submits their chat message by pressing the Enter key or clicking the submit button. The listener is a method called `AddToChatOutput`, which adds the new chat message to the `ChatDisplayOutput` field and formats it with a timestamp. The script also sets the value of the `ChatScrollbar` to 0 to make sure that the most recent message is visible at the bottom of the chat window.
     
 ```c#
 using UnityEngine;
@@ -4449,7 +4584,8 @@ public class ChatController : MonoBehaviour {
 ##### Component name: ```DropdownSample```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+Sample of a dropdown menu
     
 ```c#
 using TMPro;
@@ -4480,7 +4616,13 @@ public class DropdownSample: MonoBehaviour
 ##### Component name: ```EnvMapAnimator```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is an animator for an environment map (a type of texture that can be used to add reflections to an object). It has a public field called `RotationSpeeds` that stores the rotation speeds for the environment map. It also has two private fields:
+
+* `m_textMeshPro`: a reference to a TMP (Text Mesh Pro) Text object
+* `m_material`: a reference to the material that is used by the `m_textMeshPro` object
+
+The `Awake` function gets a reference to the `m_textMeshPro` and m_material fields when the script is enabled. The `Start` function is a coroutine that updates the `_EnvMatrix` property of the `m_material` with a matrix that rotates the environment map based on the values in the `RotationSpeeds` field. This causes the environment map to animate as it rotates. The coroutine runs indefinitely, and the environment map continues to rotate as long as the script is enabled.
     
 ```c#
 using UnityEngine;
