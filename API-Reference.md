@@ -1,27 +1,7 @@
 # Boom-Tools API Reference
 ## All Classes / Scripts
 
-### Class-level attributes 
-
-<details>
-<summary>Click here to see the details and code</summary>
-Description: Attributes are declarative tags that can be applied to certain language elements, such as classes or methods. They can be used to specify metadata about the element, such as how it should be serialized or whether it is visible to certain tools.
-
-(such as the [Serializable] attribute) or other metadata that is associated with your class. 
-
-###### Examples:
-
-```c# 
-[Serializable]
-public class MyClass
-{
-    // class implementation goes here
-} 
-```
-</details>
-
 ---
-
 
 ### CodebaseConstructor.cs
 ##### Component name: ```public class CodebaseConstructor : MonoBehaviour```
