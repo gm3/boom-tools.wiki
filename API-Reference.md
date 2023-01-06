@@ -1,4 +1,3 @@
-# Boom-Tools API Reference
 ## All Classes / Scripts
 
 ---
