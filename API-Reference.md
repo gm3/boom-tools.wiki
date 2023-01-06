@@ -4670,7 +4670,23 @@ public class EnvMapAnimator : MonoBehaviour {
 ##### Component name: ```ActionCaller_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a custom editor for a class called `ActionCaller`. A custom editor is a script that allows you to customize the Inspector GUI for a particular script or component in Unity.
+
+The custom editor has several fields:
+
+* `myScript`: a reference to the `ActionCaller` script that is being edited
+* `options`: a string array that stores a list of options for a dropdown menu in the Inspector GUI
+* `randomList`: a list of `RandomObject` objects
+* `curRandom`: an integer that stores the index of the currently selected option in the dropdown menu
+
+The `OnEnable` function gets a reference to the `myScript` field and initializes the `options` and `randomList` fields by calling the `FetchRandomOptions` and `GetCurrentSelectedRandom` functions.
+
+The `OnInspectorGUI` function is called when the Inspector GUI is rendered. It has several elements that allow the user to edit the properties of the `ActionCaller` script. It has a dropdown menu that displays the list of options stored in the `options` field, and it allows the user to select one of these options as the target for the `ActionCaller`. It also has a text field that allows the user to enter a trait name for the `ActionCaller`. If the user makes any changes to these fields, the custom editor records an undo operation and updates the corresponding properties of the `ActionCaller` script.
+
+The `FetchRandomOptions` function initializes the `options` and `randomList` fields by calling the `GetRandomObjectOfType` method of the `OptionsManager` script and passing it the type of `RandomObject` that is valid for the `ActionCaller`. It then populates the `options` field with the names of the `RandomObject` objects that are returned by `GetRandomObjectOfType`, and it stores these objects in the `randomList` field. This allows the custom editor to display the names of the `RandomObject` objects as options in the dropdown menu and to reference the actual objects when the user selects one of these options.
+
+the script is specifically for a custom editor for the ActionCaller script, and it is used to customize the Inspector GUI for the ActionCaller script. The custom editor allows the user to select a target `RandomObject` for the `ActionCaller` from a dropdown menu, as well as enter a trait name for the `ActionCaller`. It also records an undo operation and updates the corresponding properties of the `ActionCaller` script when the user makes any changes to these fields.
     
 ```c#
 using System.Collections;
@@ -4771,7 +4787,10 @@ public class ActionCaller_Editor : Editor
 ##### Component name: ```SetMaterialToMesh_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a custom editor for a script called `SetMaterialToMesh`. It allows you to customize the Inspector GUI for the `SetMaterialToMesh` script in Unity. The custom editor has a reference to the `SetMaterialToMesh` script that is being edited, and it has a method called `OnInspectorGUI` which is called when the Inspector GUI is rendered.
+
+The `OnInspectorGUI` method first calls the `OnInspectorGUI` method of the base class (`ActionCaller_Editor`) to render the elements of the `ActionCaller_Editor`'s Inspector GUI. It then checks if the `SetMaterialToMesh` script has an `OptionsManager` script assigned to it, and if it does, it displays a list of `renderers` that are currently assigned to the `SetMaterialToMesh` script. It also allows the user to add additional `renderers` to this list by providing an `Object Field` where the user can select a renderer. If the user adds a `renderer` to the list, the custom editor records an undo operation and updates the corresponding property of the `SetMaterialToMesh` script. If the user clicks the "X" button next to a renderer in the list, the custom editor removes that renderer from the list and records an undo operation.
     
 ```c#
 using System.Collections;
@@ -4832,7 +4851,20 @@ public class SetMaterialToMesh_Editor : ActionCaller_Editor
 ##### Component name: ```SetObjectsVisibility_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a custom editor for a class called `SetObjectsVisibility`. A custom editor is a script that allows you to customize the Inspector GUI for a particular script or component in Unity.
+
+The custom editor has several fields:
+
+`myScript`: a reference to the `SetObjectsVisibility` script that is being edited
+`newParentName`: a `string` field that allows the user to enter a name for the new parent object
+`setbonesSkinToVRM`: a `boolean` field that enables or disables the reparenting of skin bones to VRM
+`blendShapes`: a list of `BlendShapePreset` objects
+`blendShapeNames`: a list of `strings`
+
+The `OnEnable` function gets a reference to the `myScript` field and initializes the `rootParentOnChosen` field by setting it to the `mainCharacterOptions` field of the `OptionsManager` script.
+
+The `OnInspectorGUI` function is called when the Inspector GUI is rendered. It displays a `text` field that allows the user to enter a name for the new parent object, and it has a button that allows the user to enable or disable the reparenting of skin bones to VRM. It also has a button that allows the user to add a new `BlendShapePreset` object to the `blendShapes` list and a corresponding `string` to the `blendShapeNames` list. The function also displays a list of `BlendShapePreset` objects and their corresponding names and allows the user to edit or delete them. If the user makes any changes to these fields, the custom editor records an undo operation and updates the corresponding properties of the `SetObjectsVisibility` script.
     
 ```c#
 using System.Collections;
@@ -4927,7 +4959,16 @@ public class SetObjectsVisibility_Editor : ActionCaller_Editor
 ##### Component name: ```SetTextureToMaterial_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a custom editor for a class called `SetTextureToMaterial`. A custom editor is a script that allows you to customize the Inspector GUI for a particular script or component in Unity.
+
+The custom editor has several fields:
+
+`myScript`: a reference to the `SetTextureToMaterial` script that is being edited
+
+The OnEnable function gets a reference to the myScript field.
+
+The `OnInspectorGUI` function is called when the Inspector GUI is rendered. It has several elements that allow the user to edit the properties of the `SetTextureToMaterial` script. It has a list of `objects` that are of type `Renderer`, and it allows the user to add or remove renderers from this list. It also has a field for adding additional renderers to the list. If the user makes any changes to these fields, the custom editor records an undo operation and updates the corresponding properties of the `SetTextureToMaterial` script.
     
 ```c#
 using System.Collections;
@@ -4988,7 +5029,21 @@ public class SetTextureToMaterial_Editor : ActionCaller_Editor
 ##### Component name: ```RandomGameObject_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+The `RandomGameObject_Editor` script is a custom editor for the `RandomGameObject` script. A custom editor allows you to customize the Inspector GUI for a particular script or component in Unity.
+
+The `RandomGameObject` script is a script that allows you to select a random `GameObject` from a list of options in the Inspector GUI. The custom editor adds additional functionality to the Inspector GUI for the `RandomGameObject` script. It allows you to specify a parent name for each option in the list, and it also allows you to specify whether the option is readable.
+
+The custom editor has several functions:
+
+* `OnEnable`: This function gets a reference to the `RandomGameObject` script that is being edited.
+* `ValidateListSize`: This function ensures that the lists for parent names and readability are the same size as the list of options.
+* `PostOptions`: This function displays a button that allows you to make all options readable.
+* `Titles`: This function displays buttons that allow you to enable or disable reparenting, and it also displays labels and text fields for the parent names and readability of each option in the list.
+* `Options`: This function displays the options in the list and allows you to edit their parent names and readability.
+* `ValidateReadWriteEnabled`: This function checks if each option in the list is readable and updates the isReadable list accordingly.
+* `isOptionReadable`: This function checks if a given option is readable.
+* `FixAllRenderers`: This function makes all options in the list readable.
     
 ```c#
 using System.Collections;
@@ -5211,7 +5266,8 @@ public class RandomGameObject_Editor : RandomObject_Editor
 ##### Component name: ```RandomObject_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a custom editor for the `RandomObject` script. It provides a GUI interface in the Unity Inspector window for the user to edit the objects and weights in the `RandomObject` script, as well as to add or remove objects to the list. The script also provides filtering options for the user to filter the list by object name, object weight, or object type. The script also has a button that allows the user to clear the filters. The script also has a button to allow the user to add all selected objects of the specified type to the list, as well as a button to remove all objects from the list. Finally, the script allows the user to lock the Inspector window to prevent accidental changes while editing the list.
     
 ```c#
 using System.Collections;
@@ -5515,7 +5571,10 @@ public class RandomObject_Editor : Editor
 ##### Component name: ```RandomTexture_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is an editor script for a class called `RandomTexture`. It customizes the inspector view for the `RandomTexture` class.
+
+The `RandomTexture` class is used for randomly selecting and applying a texture to an object. The editor script allows users to customize the options for the random texture selection, such as the list of available textures and their corresponding weights, as well as optional metallic and smoothness values. It also provides various buttons for enabling or disabling the metallic and smoothness options, adding selected textures to the list, and deleting textures from the list. The script also includes filtering options for searching through the list of textures by name, object, or weight.
     
 ```c#
 using System.Collections;
@@ -5658,7 +5717,12 @@ public class RandomTexture_Editor : RandomObject_Editor
 ##### Component name: ```SuperRules_Editor```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is an editor script for a script called `SuperRules`. It appears to provide a custom editor interface for `SuperRules` in the Unity editor, which allows users to specify rules to be used by a `SuperRules` script at runtime.
+
+The script provides a number of fields and buttons in the inspector for the `SuperRules` script, which allow users to specify the target options that the `SuperRules` script should be aware of, the `RandomObject` that the `SuperRules` script should be listening to, and the action that the SuperRules script should take when certain conditions are met. The script also provides a way for users to specify the name of the trait for each target option.
+
+The script also provides a number of utility methods, such as `ValidateListSize()` and `FetchEnums()`, which are used to ensure that certain lists and arrays used by the `SuperRules` script are properly initialized and populated.
     
 ```c#
 using System.Collections;
@@ -5977,7 +6041,10 @@ public class SuperRules_Editor : Editor
 ##### Component name: ```ActionCaller```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script defines a class called `ActionCaller`, which is a `MonoBehaviour` that provides some basic functionality for controlling an action in a game. It has fields for an `OptionsManager`, a `RandomObject` called `randomTarget`, and a `string` called `traitName`. It also has `Object` and `string` fields called `selectedObject` and `selectedTrait`, respectively, and a `bool` field called `enableAction`. 
+
+The `ActionCaller` class has several methods, including `SetPreSetup`, `SetPostSetup`, `SetAction`, `DisableByRule`, `SetRandomTrait`, `PreAction`, `PostAction`, and `Action`. The `ActionCaller` class also has several methods that return information about the class or its fields, including `GetRandomObjectValidType`, `IsValidType`, `IsActiveTrait`, `IsValidTrait`, `GetExtraData`, and `GetJsonedObject`.
     
 ```c#
 using System.Collections;
@@ -6114,7 +6181,12 @@ public class ActionCaller : MonoBehaviour
 ##### Component name: ```SetMaterialToMesh``` 
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is for changing the material of a MeshRenderer. It is a derived class of `ActionCaller`, which is a base class for actions that can be called by the `OptionsManager`.
+
+The `SetMaterialToMesh` class has a list of `MeshRenderer`s that it can change the material of, and it has an `Action` function that will change the material of all of the MeshRenderers in the list to the material specified in the `selectedObject` field of the `ActionCaller` class. The `ActionCaller` class has a field called `randomTarget`, which is a reference to a `RandomObject`, and the `selectedObject` field is a reference to one of the objects in the `RandomObject`'s list of options. The `SetMaterialToMesh` class also has several overridden functions from the `ActionCaller` class that are used for checking if the action is valid, such as `IsValidType`, `IsValidTrait`, and `IsActiveTrait`.
+
+The `SetMaterialToMesh` class also has several helper functions for managing the list of MeshRenderers, such as `AddRenderer`, `RemoveRendererAt`, and `HasRenderer`.
     
 ```c#
 using System.Collections;
@@ -6232,7 +6304,18 @@ public class SetMaterialToMesh : ActionCaller
 ##### Component name: ```SetObjectsVisibility```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is for controlling the visibility of a specific object in a scene. It has various features such as the ability to change the parent of the object, set the bones of a humanoid avatar to the object, and set blend shapes on the object. 
+
+It has three methods that are called at different times during the script's execution: 
+
+* `PreAction()`
+* `Action()`
+* `PostAction()`
+
+* `PreAction()` is called before `Action()` and resets the positions of certain object's parents. 
+* `Action()` is called after `PreAction()` and displays or hides the selected object based on the value of the enableAction variable. 
+* `PostAction()` is called after `Action()` and handles reparenting the object and setting bones and blend shapes on the object.
     
 ```c#
 using System.Collections;
@@ -6565,7 +6648,8 @@ public class SetObjectsVisibility : ActionCaller
 ##### Component name: ```SetTextureToMaterial```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a `MonoBehaviour` that modifies the main texture of one or more renderers in a scene. It does this by changing the `mainTexture` property of the material(s) assigned to the renderer(s). It is also capable of modifying the `_Metallic` and `_Glossiness` properties of the material(s) if desired. The texture to be applied is chosen randomly from a list of textures specified in an instance of the `RandomTexture` class. The script is designed to be easily extensible through the use of virtual functions, allowing subclasses to modify its behavior as needed.
     
 ```c#
 using System.Collections;
@@ -6690,7 +6774,8 @@ public class SetTextureToMaterial : ActionCaller
 ##### Component name: ```RandomGameObject```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script represents a subclass of `RandomObject`, a class that manages a list of objects of a certain type, and allows selecting one of them at random. `RandomGameObject` is a specific implementation of RandomObject that only allows adding `GameObject` objects to its list, and adds two additional lists to track whether each object is readable and a parent name for each object. The `RandomGameObject` class also overrides a few methods of RandomObject to customize its behavior. When `RandomGameObject.HasCorrectSetup()` is called, it checks whether all the objects in the `isReadable` list are set to `true`, and returns `false` if any of them are not. The `RandomGameObject` class also provides methods for adding and removing objects from its list and updating the corresponding entries in the `parentName` and `isReadable` lists.
     
 ```c#
 using System.Collections;
@@ -6753,7 +6838,12 @@ public class RandomGameObject : RandomObject
 ##### Component name: ```RandomMaterial```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script appears to define a class called `RandomMaterial`, which is a subclass of `RandomObject`.
+
+It looks like the main purpose of this class is to represent a group of `Material` objects that can be randomly selected from and used in some way. The class defines a method called `IsValidObjectType`, which checks if a given object is of type `Material`. It also sets the value of the `objectName` field to `Material`.
+
+It's not clear from this script alone how the `RandomMaterial` class is used in the overall program, but it seems to be intended as a way to manage a group of `Material` objects that can be randomly selected from.
     
 ```c#
 using System.Collections;
@@ -6781,7 +6871,34 @@ public class RandomMaterial : RandomObject
 ##### Component name: ```RandomObject```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+This script is a base class for a type of script that randomly selects an object from a list of objects. It has several methods to manage the list of objects, such as adding and removing objects and getting a randomly selected object from the list. It also has a method to check if the object is of a valid type. The object name, weight, and name trait of the currently selected object can also be accessed using this script.
+
+Here are the methods and fields for the RandomObject class:
+
+Fields:
+
+* `optionsManager`: A reference to an OptionsManager object.
+* `objects`: A list of objects that can be selected at random.
+* `weights`: A list of weights for each object in objects, which determines the probability that an object will be selected.
+* `nameTraits`: A list of names for each object in objects.
+* `currentSelected`: The index of the currently selected object in objects.
+* `objectName`: The name of the type of object that this RandomObject instance is handling (e.g. "Material", "GameObject").
+
+Methods:
+
+* `HasCorrectSetup()`: Returns `true` if this `RandomObject` instance has been set up correctly, false otherwise.
+* `GetRandomObject()`: Returns a random `object` from the list of `objects`.
+* `GetObjectWeight()`: Returns the weight of the currently selected `object`.
+* `GetObjectTraitName()`: Returns the `name` of the currently selected `object`.
+* `GetSelectedObject()`: Returns the currently selected `object`.
+* `GetObjectAt(int index)`: Returns the `object` at the specified index in objects.
+* `IsValidObjectType(Object obj)`: Returns `true` if the specified `object` is of a valid type for this `RandomObject` instance, `false` otherwise.
+* `SetObjectName()`: Sets the `objectName` field to the name of the type of object that this `RandomObject` instance is handling.
+* `ResetObjects()`: Resets the list of objects, weights, and names.
+* `AddObject(Object value)`: Adds the specified object to the list of objects, with a weight of 1 and a name equal to the object's name.
+* `GetRandomValue()`: Returns a random integer between 0 and the number of objects in objects (inclusive).
+* `RemoveAtIndex(int index)`: Removes the object, weight, and name at the specified index
     
 ```c#
 using System.Collections;
@@ -6894,7 +7011,8 @@ public class RandomObject : MonoBehaviour
 ##### Component name: ```RandomTexture```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+The `RandomTexture` script is a subclass of the `RandomObject` script. It has a list of smoothness properties, a list of metallic properties, and two boolean values that determine whether the smoothness and metallic properties are set. It has a method called `SetObjectName` which sets the `objectName` field to "Texture". It also has an override of the `IsValidObjectType` method which returns whether the object passed in is of type `Texture2D`. The `ResetObjects` method is overridden to also reset the smoothness and metallic property lists. The `AddObject` method is overridden to also add smoothness and metallic properties to their respective lists. The `RemoveAtIndex` method is overridden to also remove the smoothness and metallic properties at the specified index.
     
 ```c#
 using System.Collections;
@@ -6954,7 +7072,8 @@ public class RandomTexture : RandomObject
 ##### Component name: ```SuperRules```
 <details>
 <summary>Click here to see the details and code</summary>
-Summary
+
+Creates superrules so that you can create conditions so layers do not overlap by design, You can setup superrules so when a certain object is enabled, certain items will be disabled.
     
 ```c#
 using System.Collections;
