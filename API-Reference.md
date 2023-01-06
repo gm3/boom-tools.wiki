@@ -226,7 +226,8 @@ public class GameModeController : MonoBehaviour
 ##### Component name: ```AllSceneData```
     
 <details>
-<summary>It has a Start function that gets a reference to a Button object and adds a listener for clicks on the button. It also has an Update function that is called once per frame, but does not appear to do anything. When the button is clicked, the TaskOnClick function is called, which logs a message to the console and calls the GatherAllSceneData function. The GatherAllSceneData function finds all the active GameObjects in the scene, prints their names to the console, and returns them as an array.</summary>
+<summary>Click here to see the details and code</summary>
+It has a Start function that gets a reference to a Button object and adds a listener for clicks on the button. It also has an Update function that is called once per frame, but does not appear to do anything. When the button is clicked, the TaskOnClick function is called, which logs a message to the console and calls the GatherAllSceneData function. The GatherAllSceneData function finds all the active GameObjects in the scene, prints their names to the console, and returns them as an array.
   
 ```c#
 using System.Collections;
