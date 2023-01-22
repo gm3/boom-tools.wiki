@@ -1,8 +1,8 @@
 ## All Classes / Scripts
 
-This documentation is a work in progress, generated with the help of GPT3
----
 
+---
+<p>This documentation is a work in progress, generated with the help of GPT3</p>
 ### CodebaseConstructor.cs
 ##### Component name: ```public class CodebaseConstructor : MonoBehaviour```
 <details>
