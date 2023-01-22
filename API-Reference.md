@@ -1,5 +1,6 @@
 ## All Classes / Scripts
 
+This documentation is a work in progress, generated with the help of GPT3
 ---
 
 ### CodebaseConstructor.cs
